@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Sagie Ventures Limited</title>
+  <meta name="description"
+    content="Learn about Sagie Ventures Limited, our mission, vision, and core values. We are a leading consultancy for regulatory compliance and real estate in Nigeria.">
+  <link rel="canonical" href="https://sagieventures.com/about.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="About Sagie Ventures Limited">
+  <meta property="og:description" content="Leading the way in compliance and real estate advisory.">
+  <meta property="og:url" content="https://sagieventures.com/about.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23B89A2A' font-family='Arial' font-size='18' font-weight='bold'>S</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #B89A2A;
+      --primary-light: rgba(184, 154, 42, 0.1);
+      --dark: #000000;
+      --white: #ffffff;
+      --off-white: #FAFAF8;
+      --text-main: #1a1a1a;
+      --text-muted: #555555;
+      --border: #e5e5e5;
+      --transition: all 0.3s ease;
+      --container-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text-main);
+      background-color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .section-padding {
+      padding: 80px 3rem;
+    }
+
+    .container {
+      max-width: var(--container-width);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 3rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 40px;
+      width: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+    }
+
+    .logo-text {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn-gold {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-gold:hover {
+      background-color: #a38925;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--dark);
+    }
+
+    /* About Page Specific */
+    .breadcrumb {
+      background: var(--off-white);
+      padding: 1rem 3rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--primary);
+    }
+
+    .breadcrumb span {
+      margin: 0 0.5rem;
+    }
+
+    .about-hero {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 3rem;
+    }
+
+    .label-gold {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+
+    .stats-row {
+      padding: 60px 3rem;
+      background: var(--white);
+    }
+
+    .stats-row-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-box h3 {
+      color: var(--primary);
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .about-body-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .image-placeholder {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .mv-card {
+      padding: 40px;
+      border-radius: 12px;
+    }
+
+    .card-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .card-gold {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .cta-section {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 60px 3rem 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links h4 {
+      margin-bottom: 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: var(--primary);
+    }
+
+    .footer-links ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links ul li a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.9rem;
+      color: #888;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-top: 25px;
+    }
+
+    .footer-socials a {
+      width: 55px;
+      height: 55px;
+      border: 1px solid #aaa;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      font-size: 22px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-socials a:hover {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    /* ========== MASTER CARD STYLES ========== */
+    .cards-grid,
+    .values-grid,
+    .services-grid,
+    .clients-grid,
+    .reg-grid,
+    .steps-row,
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .value-card,
+    .service-card,
+    .client-card,
+    .reg-card,
+    .step-card,
+    .property-card,
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .value-card:hover,
+    .service-card:hover,
+    .client-card:hover,
+    .reg-card:hover,
+    .step-card:hover,
+    .property-card:hover,
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.10);
+    }
+
+    /* Icon box inside cards */
+    .value-icon,
+    .service-icon,
+    .client-icon,
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: #faf6ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #B8860B;
+    }
+
+    .value-icon svg,
+    .service-icon svg,
+    .client-icon svg,
+    .icon-box svg,
+    .value-icon i,
+    .service-icon i,
+    .client-icon i,
+    .icon-box i {
+      width: 24px;
+      height: 24px;
+      stroke: #B8860B;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Card text */
+    .value-card h3,
+    .service-card h3,
+    .client-card h3,
+    .reg-card h3,
+    .step-card h3,
+    .property-card h3,
+    .card h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .value-card p,
+    .service-card p,
+    .client-card p,
+    .reg-card p,
+    .step-card p,
+    .property-card p,
+    .card p {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Reg cards with gold left border */
+    .reg-card {
+      border-left: 4px solid #B89A2A;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .reg-card .reg-acronym {
+      font-size: 20px;
+      font-weight: 700;
+      color: #B89A2A;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .reg-card .reg-fullname {
+      font-size: 13px;
+      color: #888;
+      font-weight: 400;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Step cards */
+    .step-card .step-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: #B89A2A;
+      opacity: 0.3;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    /* 2-column grid variants */
+    .reg-grid,
+    .two-col-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 4-column steps */
+    .steps-row {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* Card bullet lists */
+    .service-card ul,
+    .value-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-card ul li,
+    .value-card ul li {
+      font-size: 13px;
+      color: #555;
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .service-card ul li::before,
+    .value-card ul li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: #B89A2A;
+      font-size: 11px;
+      top: 2px;
+    }
+
+    /* Learn more link in cards */
+    .card-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #B89A2A;
+      text-decoration: none;
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s ease;
+    }
+
+    .card-link:hover {
+      gap: 8px;
+    }
+
+    /* ========== BUTTON FIXES ========== */
+    .btn-primary,
+    .btn-gold {
+      background: #B89A2A;
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover,
+    .btn-gold:hover {
+      background: #D4B84A;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+
+      .cards-grid,
+      .values-grid,
+      .services-grid,
+      .clients-grid,
+      .steps-row {
+        grid-template-columns: 1fr;
+      }
+
+      .reg-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* FIX 3 CSS: Excellence in Service Visual Card */
+    .about-visual-card {
+      background: #000000;
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-height: 420px;
+    }
+
+    .about-visual-header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 16px;
+    }
+
+    .about-visual-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #B89A2A;
+    }
+
+    .about-stat-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .about-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .about-stat-num .gold {
+      color: #B89A2A;
+    }
+
+    .about-stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 400;
+    }
+
+    .about-visual-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .about-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .about-badge {
+      background: rgba(184, 154, 42, 0.12);
+      color: #B89A2A;
+      border: 1px solid rgba(184, 154, 42, 0.25);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .about-visual-quote {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      font-style: italic;
+      line-height: 1.7;
+      border-left: 2px solid #B89A2A;
+      padding-left: 16px;
+      margin: 0;
+    }
+
+    /* FIX 4 CSS: Mission & Vision Cards */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .mv-card {
+      border-radius: 20px;
+      padding: 52px 44px;
+      position: relative;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mv-card.mission {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .mv-card.vision {
+      background: #B89A2A;
+      color: #ffffff;
+    }
+
+    .mv-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      opacity: 0.6;
+      display: block;
+    }
+
+    .mv-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .mv-card p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0;
+    }
+
+    .mv-deco {
+      position: absolute;
+      bottom: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    @media (max-width: 768px) {
+      .mv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="css/navbar-responsive.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo-container">
+      <img src="images/logo.png" alt="Sagie Ventures Logo" class="logo-img">
+      <span class="logo-text">Sagie Ventures</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="real-estate.html">Real Estate</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="nipex.html">NIPEX</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+    <button class="menu-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-nav-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="real-estate.html">Real Estate</a>
+    <a href="services.html">Services</a>
+    <a href="nipex.html">NIPEX</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <nav class="breadcrumb">
+    <div class="container">
+      <a href="index.html">Home</a><span>›</span>About Us
+    </div>
+  </nav>
+
+  <header id="about-hero" class="about-hero modern-hero">
+    <div class="container">
+      <div class="hero-content modern-hero-content">
+        <span class="label-gold">Who We Are</span>
+        <h1>About Sagie Ventures</h1>
+        <p>A premier Nigerian consultancy dedicated to simplifying complex regulatory hurdles and maximizing real estate
+          potential through expertise and integrity.</p>
+      </div>
+    </div>
+  </header>
+  <hr class="section-divider">
+
+  <div id="about-stats" class="stats-row">
+    <div class="container">
+      <div class="stats-row-grid">
+        <div class="stat-box">
+          <h3 class="stat-num">10+</h3>
+          <p>Years of Excellence</p>
+        </div>
+        <div class="stat-box">
+          <h3 class="stat-num">200+</h3>
+          <p>Active Businesses</p>
+        </div>
+        <div class="stat-box">
+          <h3 class="stat-num">100%</h3>
+          <p>Compliance Rate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="section-divider">
+
+  <section class="section-padding about-body">
+    <div class="container">
+      <div class="about-body-grid">
+        <div>
+          <h2 style="margin-bottom: 1.5rem;">Leading the Way in Compliance and Advisory</h2>
+          <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Founded and registered in England (Company No.
+            16798620), Sagie Ventures Limited bridges the gap between international businesses and the Nigerian
+            regulatory ecosystem. Our team maintains direct relationships with key regulatory bodies, staying current on
+            every policy change and requirement update so your business always has accurate, up-to-date guidance.</p>
+          <p style="color: var(--text-muted);">We serve oil & gas companies, marine and logistics firms, SMEs, and
+            UK-based businesses expanding into Nigeria. Whether you need NIPEX registration, ISO certification support,
+            or NCDMB compliance, we handle every step — from documentation to final approval.</p>
+        </div>
+        <div class="about-visual-card">
+          <div class="about-visual-header">
+            <span class="about-visual-label">Executive Advantage</span>
+            <h3 style="color: #fff; margin-top: 10px; font-family: 'Playfair Display', serif;">The Sagie Concierge Model
+            </h3>
+          </div>
+          <p style="color: rgba(255,255,255,0.7); font-size: 1rem; line-height: 1.8; margin: 0;">
+            We redefine consulting through a 'High-Touch Concierge' approach. We recognize that market entry and
+            regulatory compliance are not merely administrative tasks, but strategic milestones. Our team provides
+            bespoke advocacy that navigates the cultural and procedural nuances of the Nigerian ecosystem, ensuring your
+            business is positioned for long-term leadership.
+          </p>
+          <div class="about-badge-row">
+            <div class="about-badge">Strategic Advocacy</div>
+            <div class="about-badge">Risk De-escalation</div>
+            <div class="about-badge">Market Intelligence</div>
+          </div>
+          <blockquote class="about-visual-quote">
+            "We transform the friction of regulatory hurdles into a streamlined competitive asset for international
+            firms."
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+
+  <section id="about-clients" class="section-padding" style="background: var(--white);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="label-gold">Clients</span>
+        <h2>Who We Serve</h2>
+      </div>
+      <div class="clients-grid">
+        <div class="client-card">
+          <div class="client-icon">
+            <i data-lucide="droplets"></i>
+          </div>
+          <h3>Oil & Gas Companies</h3>
+          <p>Helping operators and service companies meet NIPEX, NUPRC, and NCDMB requirements.</p>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">
+            <i data-lucide="truck"></i>
+          </div>
+          <h3>Marine & Logistics Firms</h3>
+          <p>Supporting NIMASA, NIWA, and NPA registrations and compliance.</p>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">
+            <i data-lucide="briefcase"></i>
+          </div>
+          <h3>SMEs & Startups</h3>
+          <p>Guiding small businesses through their first regulatory registrations.</p>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">
+            <i data-lucide="building-2"></i>
+          </div>
+          <h3>UK-Based Businesses</h3>
+          <p>Helping British companies enter and operate in the Nigerian market.</p>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">
+            <i data-lucide="package"></i>
+          </div>
+          <h3>Import/Export Traders</h3>
+          <p>Managing Nigeria ↔ UK trade documentation, customs, and logistics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+
+  <section id="about-values" class="section-padding" style="background-color: var(--off-white);">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 3rem;">
+        <span class="label-gold">Our Foundation</span>
+        <h2>Core Values</h2>
+      </div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h3>Integrity</h3>
+          <p>We uphold the highest ethical standards in every interaction, ensuring trust and reliability in all our
+            regulatory and real estate dealings.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3>Efficiency</h3>
+          <p>Time is critical. Our streamlined processes are designed to deliver results swiftly without compromising on
+            quality or compliance accuracy.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">
+            <i data-lucide="award"></i>
+          </div>
+          <h3>Expertise</h3>
+          <p>With decades of combined experience, our team brings deep domain knowledge to every project, providing a
+            competitive edge for our clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+
+  <section id="about-mv" class="section-padding">
+    <div class="container">
+      <div class="mv-grid">
+
+        <div class="mv-card mission">
+          <span class="mv-label">Our Mission</span>
+          <h3>Empowering Businesses Through Compliance</h3>
+          <p>To deliver exceptional consulting services that empower businesses to achieve full regulatory compliance in
+            Nigeria. We bridge the gap between international companies and the Nigerian regulatory ecosystem, providing
+            clear, structured pathways to market entry and operational success.</p>
+          <div class="mv-deco"></div>
+        </div>
+
+        <div class="mv-card vision">
+          <span class="mv-label">Our Vision</span>
+          <h3>The Gold Standard in Nigerian Consulting</h3>
+          <p>To become the most trusted regulatory compliance firm in West Africa — known for our integrity, efficiency,
+            and deep understanding of the evolving regulatory landscape. We envision a future where no business is held
+            back by compliance barriers.</p>
+          <div class="mv-deco"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+
+  <section class="section-padding cta-section">
+    <div class="container">
+      <h2>Experience the Sagie Advantage</h2>
+      <p style="margin-top: 1rem; color: #ccc;">Connect with our experts today and take the first step towards
+        hassle-free compliance.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn btn-gold">Get Started</a>
+        <a href="services.html" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo-container footer-logo">
+            <img src="images/logo.png" alt="Sagie Ventures Logo" class="logo-img">
+            <span class="logo-text" style="color: var(--white);">Sagie Ventures</span>
+          </a>
+          <p style="color: #888; font-size: 0.95rem;">Navigating Compliance. Delivering Results. Premier regulatory
+            compliance and real estate consulting firm.</p>
+          <div class="footer-socials">
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+          </div>
+          <p style="color: #666; font-size: 0.8rem; margin-top: 10px;">Company No: 16798620</p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Expertise</h4>
+          <ul>
+            <li><a href="nipex.html">NIPEX Registration</a></li>
+            <li><a href="nipex.html">Regulatory Compliance</a></li>
+            <li><a href="real-estate.html">Real Estate Advisory</a></li>
+            <li><a href="real-estate.html">Property Management</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact Us</h4>
+          <p style="color: #888; font-size: 0.95rem; line-height: 1.8;">
+            Apartment 107 Brook Point 1, Bloomery Place, Sheffield, England, S1 4UH<br>
+            info@sagieventures.com<br>
+            07563767116
+          </p>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 Sagie Ventures Limited. All rights reserved.
+
+      </div>
+    </div>
+  </footer>
+
+  <div id="progress-bar"
+    style="position:fixed;top:0;left:0;height:3px;width:0;background:#B89A2A;z-index:9999;transition:width 0.1s ease;">
+  </div>
+
+
+
+  <script src="js/config.js"></script>
+  <script>
+    // Scroll Animation System
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll(
+        '.value-card, .service-card, .stat-item, .mv-card, .step-card, .client-card, .reg-card, section h2, .about-body, .hero p, .card, .stat-num'
+      );
+
+      elements.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.style.opacity = '1';
+              entry.target.style.transform = 'translateY(0)';
+            }, 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      elements.forEach(el => observer.observe(el));
+    };
+
+    // Stagger cards in grids
+    const staggerCards = () => {
+      document.querySelectorAll('.values-grid .value-card, .services-grid .service-card, .services-grid .card, .steps-row .step-card, .client-grid .client-card, .reg-grid .reg-card').forEach((card, i) => {
+        card.style.transitionDelay = `${i * 120}ms`;
+      });
+    };
+
+
+    // Page Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+      const progressBar = document.getElementById('progress-bar');
+      if (progressBar) progressBar.style.width = scrolled + '%';
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      animateOnScroll();
+      staggerCards();
+      lucide.createIcons();
+    });
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="js/seo-manager.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+
+</html>

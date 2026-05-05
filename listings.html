@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Listings | Sagie Ventures Limited</title>
+  <meta name="description" content="Browse all available property listings from Sagie Ventures. Find homes, offices, and investment properties across the UK.">
+  <link rel="canonical" href="https://sagieventures.com/listings.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Property Listings - Sagie Ventures Limited">
+  <meta property="og:description" content="Explore our full catalogue of property listings.">
+  <meta property="og:url" content="https://sagieventures.com/listings.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23B89A2A' font-family='Arial' font-size='18' font-weight='bold'>S</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/real-estate.css">
+  <link rel="stylesheet" href="css/navbar-responsive.css">
+</head>
+<body class="real-estate-page">
+
+  <nav class="navbar">
+    <a href="index.html" class="logo-container">
+      <img src="images/logo.png" alt="Sagie Ventures Logo" class="logo-img">
+      <span class="logo-text">Sagie Ventures</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="real-estate.html" class="active">Real Estate</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="nipex.html">NIPEX</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+    <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-nav-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="real-estate.html" class="active">Real Estate</a>
+    <a href="services.html">Services</a>
+    <a href="nipex.html">NIPEX</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main style="padding-top: 100px;">
+    <section class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; padding-top: 40px;">
+        <div>
+          <h1 id="listings-title" style="font-size: 2.5rem; color: #111; margin-bottom: 8px;">Properties</h1>
+          <p id="listings-subtitle" style="color: #666; font-size: 1.1rem;">Explore the best property deals available now.</p>
+        </div>
+        <button id="view-map-btn" class="btn" style="border: 1px solid #ddd; background: #fff; color: #111; padding: 12px 24px; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+          <i data-lucide="map"></i> View on Map
+        </button>
+      </div>
+
+      <div class="listings-grid-re" id="listings-container">
+        <!-- Dynamic Listings Loaded Here -->
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+    
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const allowedLocations = ["sheffield", "chesterfield", "barnsley", "rotherham"];
+      const rawLocation = (params.get('location') || '').trim();
+      const locationLower = rawLocation.toLowerCase();
+      const isValid = allowedLocations.indexOf(locationLower) !== -1;
+      const location = isValid ? rawLocation : '';
+      
+      document.getElementById('listings-title').innerText = isValid ? `Properties in ${location}` : 'No location selected';
+      document.getElementById('view-map-btn').addEventListener('click', () => {
+        window.location.href = isValid ? `map.html?location=${encodeURIComponent(location)}` : 'map.html';
+      });
+
+      const properties = [
+        { title: 'Modern Studio Apartment', price: 'Unavailable', loc: 'Sheffield', img: 'images/interior.webp', type: 'Studio' },
+        { title: 'Luxury Family Home', price: 'Unavailable', loc: 'Sheffield', img: 'images/house.webp', type: '4 Bed' },
+        { title: 'Penthouse Suite', price: 'Unavailable', loc: 'Chesterfield', img: 'images/interior2.webp', type: '2 Bed' },
+        { title: 'Rural Cottage', price: 'Unavailable', loc: 'Barnsley', img: 'images/house key.png', type: '3 Bed' },
+        { title: 'Townhouse', price: 'Unavaliable', loc: 'Rotherham', img: 'images/skyline.png', type: '2 Bed' },
+        { title: 'City Center Loft', price: 'Unavailable', loc: 'Sheffield', img: 'images/airbnb2.webp', type: '1 Bed' }
+      ];
+
+      const container = document.getElementById('listings-container');
+      const filtered = isValid ? properties.filter(p => p.loc.toLowerCase() === locationLower) : [];
+
+      if (filtered.length > 0) {
+        filtered.forEach(p => {
+          const card = document.createElement('div');
+          card.className = 'property-card-re fade-up visible';
+          card.innerHTML = `
+            <div class="property-img-wrap">
+              <img src="${p.img}" alt="${p.title}">
+              <span class="property-badge">For Sale</span>
+            </div>
+            <div class="property-info-re">
+              <div class="property-price-re">${p.price}</div>
+              <h3 class="property-title-re">${p.title}</h3>
+              <div class="property-address-re"><i data-lucide="map-pin" style="width:14px;"></i> ${p.loc}</div>
+              <div class="property-features-re">
+                <span><i data-lucide="bed"></i> ${p.type}</span>
+                <span><i data-lucide="bath"></i> 2 Bath</span>
+                <span><i data-lucide="maximize"></i> 1,200 sqft</span>
+              </div>
+              <button class="property-cta-re">View Details</button>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+        lucide.createIcons();
+      } else {
+        container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 60px; color: #666;">No properties found in this location.</p>';
+      }
+    });
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <div style="padding: 40px 20px; text-align: center; font-size: 0.75rem; opacity: 0.5; color: #888; border-top: 1px solid #eee; margin-top: 60px;">
+    &copy; 2026 Sagie Ventures Limited. All rights reserved.
+  </div>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

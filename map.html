@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Map View | Sagie Ventures Limited</title>
+  <meta name="description" content="View property locations on an interactive map. Explore Sagie Ventures listings across Sheffield and surrounding areas.">
+  <link rel="canonical" href="https://sagieventures.com/map.html">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Property Map View - Sagie Ventures Limited">
+  <meta property="og:description" content="Interactive map of available property listings.">
+  <meta property="og:url" content="https://sagieventures.com/map.html">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23B89A2A' font-family='Arial' font-size='18' font-weight='bold'>S</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/real-estate.css">
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  
+  <style>
+    body {
+      background: #f9fafb;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .map-split-view {
+      display: flex;
+      width: 100%;
+      height: calc(100vh - 65px);
+      margin-top: 65px;
+    }
+    
+    /* LEFT SIDEBAR */
+    .sidebar-listings {
+      width: 400px;
+      height: 100%;
+      background: #fff;
+      border-right: 1px solid #eee;
+      overflow-y: auto;
+      padding: 20px;
+      z-index: 10;
+      box-shadow: 4px 0 15px rgba(0,0,0,0.03);
+    }
+    .sidebar-header {
+      margin-bottom: 20px;
+    }
+    .sidebar-header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+    }
+    .sidebar-header p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    
+    /* RIGHT MAP */
+    .map-content {
+      flex: 1;
+      position: relative;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* LISTING CARD IN SIDEBAR */
+    .side-card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #f0f0f0;
+      overflow: hidden;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .side-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      border-color: var(--re-gold);
+    }
+    .side-card.active {
+      border-color: var(--re-gold);
+      background: #fffaf0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .side-card-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .side-card-body {
+      padding: 15px;
+    }
+    .side-card-price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #111;
+      margin-bottom: 4px;
+    }
+    .side-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    .side-card-loc {
+      font-size: 0.85rem;
+      color: #777;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+    .side-card-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #111;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .side-card-btn:hover {
+      background: #333;
+    }
+
+    /* CUSTOM MARKER */
+    .custom-div-icon {
+      background: none;
+      border: none;
+    }
+    .marker-pin {
+      width: 32px;
+      height: 32px;
+      border-radius: 50% 50% 50% 0;
+      background: #111;
+      position: absolute;
+      transform: rotate(-45deg);
+      left: 50%;
+      top: 50%;
+      margin: -16px 0 0 -16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      border: 2px solid #fff;
+      transition: transform 0.2s ease;
+    }
+    .marker-pin::after {
+      content: '';
+      width: 13px;
+      height: 13px;
+      background: var(--re-gold);
+      position: absolute;
+      border-radius: 50%;
+    }
+    .marker-pin.hovered {
+      transform: rotate(-45deg) scale(1.3);
+      background: var(--re-gold);
+    }
+    .marker-pin.hovered::after {
+      background: #fff;
+    }
+
+    /* POPUP STYLES */
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .leaflet-popup-content {
+      margin: 0;
+      width: 220px !important;
+    }
+    .popup-card {
+      padding: 12px;
+    }
+    .popup-card img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .popup-card h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+    .popup-card .price {
+      font-weight: 800;
+      color: var(--re-gold);
+      font-size: 16px;
+      margin-bottom: 10px;
+      display: block;
+    }
+  </style>
+  <link rel="stylesheet" href="css/navbar-responsive.css">
+</head>
+<body class="real-estate-page">
+
+  <!-- ========== HEADER ========== -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-container">
+      <img src="images/logo.png" alt="Sagie Ventures Logo" class="logo-img">
+      <span class="logo-text">Sagie Ventures</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="real-estate.html" class="active">Real Estate</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="nipex.html">NIPEX</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get Started</a>
+    <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-nav-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="real-estate.html" class="active">Real Estate</a>
+    <a href="services.html">Services</a>
+    <a href="nipex.html">NIPEX</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <main class="map-split-view">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-listings" id="sidebar-listings">
+      <div class="sidebar-header">
+        <h1 id="sidebar-title">Properties</h1>
+        <p id="sidebar-count">Loading results...</p>
+      </div>
+      <div id="listings-container"></div>
+    </aside>
+
+    <!-- RIGHT MAP -->
+    <div class="map-content">
+      <div id="map"></div>
+    </div>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="js/config.js"></script>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    lucide.createIcons();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Data with IDs
+      const cityCoords = {
+        Sheffield: [53.3811, -1.4701],
+        Chesterfield: [53.2350, -1.4216],
+        Barnsley: [53.5526, -1.4797],
+        Rotherham: [53.4326, -1.3635]
+      };
+
+      const properties = [
+        { id: 1, title: "City Center Loft", price: "£240,000", lat: 53.3815, lng: -1.4705, city: 'Sheffield', image: 'images/interior.webp' },
+        { id: 2, title: "Modern Studio", price: "£185,000", lat: 53.3800, lng: -1.4680, city: 'Sheffield', image: 'images/interior2.webp' },
+        { id: 3, title: "Luxury Family Home", price: "£450,000", lat: 53.3830, lng: -1.4720, city: 'Sheffield', image: 'images/house.webp' },
+        { id: 4, title: "Chesterfield Home", price: "£210,000", lat: 53.2355, lng: -1.4200, city: 'Chesterfield', image: 'images/house key.png' },
+        { id: 5, title: "Barnsley Apartment", price: "£150,000", lat: 53.5530, lng: -1.4805, city: 'Barnsley', image: 'images/skyline.png' },
+        { id: 6, title: "Rotherham House", price: "£190,000", lat: 53.4330, lng: -1.3620, city: 'Rotherham', image: 'images/airbnb2.webp' }
+      ];
+
+      const params = new URLSearchParams(window.location.search);
+      const allowedLocations = ["sheffield", "chesterfield", "barnsley", "rotherham"];
+      const locationParam = (params.get('location') || '').trim();
+      let selectedCity = '';
+      const cityKeys = Object.keys(cityCoords);
+      for (let i = 0; i < cityKeys.length; i++) {
+        if (cityKeys[i].toLowerCase() === locationParam.toLowerCase() && allowedLocations.indexOf(locationParam.toLowerCase()) !== -1) {
+          selectedCity = cityKeys[i];
+          break;
+        }
+      }
+      const center = selectedCity ? cityCoords[selectedCity] : [53.5, -1.5];
+      const zoomLevel = selectedCity ? 14 : 6;
+
+
+      document.getElementById('sidebar-title').innerText = selectedCity ? `Properties in ${selectedCity}` : 'No location selected';
+      document.getElementById('back-link').href = selectedCity ? `listings.html?location=${encodeURIComponent(selectedCity)}` : 'listings.html';
+
+      const listingsContainer = document.getElementById('listings-container');
+      const map = L.map('map', { zoomControl: false }).setView(center, zoomLevel);
+      L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      // Pre-create markers
+      const markers = {};
+      properties.forEach(p => {
+        const customIcon = L.divIcon({
+          className: 'custom-div-icon',
+          html: `<div class='marker-pin' id='marker-${p.id}'></div>`,
+          iconSize: [32, 44],
+          iconAnchor: [16, 44]
+        });
+
+        const marker = L.marker([p.lat, p.lng], { icon: customIcon });
+        marker.bindPopup(`
+          <div class="popup-card">
+            <img src="${p.image}" loading="lazy">
+            <h3>${p.title}</h3>
+            <span class="price">${p.price}</span>
+            <a href="property-details.html?id=${p.id}" class="side-card-btn">View Details</a>
+          </div>
+        `);
+        
+        markers[p.id] = marker;
+
+        marker.on('click', () => {
+          const card = document.getElementById(`card-${p.id}`);
+          if (card) {
+            document.querySelectorAll('.side-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      function renderListings() {
+        listingsContainer.innerHTML = '';
+        Object.values(markers).forEach(m => map.removeLayer(m));
+
+        const filtered = properties.filter(p => p.city.toLowerCase() === selectedCity.toLowerCase());
+        document.getElementById('sidebar-count').innerText = `${filtered.length} listings found`;
+
+        filtered.forEach(p => {
+          // Add Sidebar Card
+          const card = document.createElement('div');
+          card.className = 'side-card';
+          card.id = `card-${p.id}`;
+          card.innerHTML = `
+            <img src="${p.image}" class="side-card-img" loading="lazy">
+            <div class="side-card-body">
+              <div class="side-card-price">${p.price}</div>
+              <h3 class="side-card-title">${p.title}</h3>
+              <div class="side-card-loc"><i data-lucide="map-pin" style="width:12px;"></i> ${p.city}</div>
+              <a href="property-details.html?id=${p.id}" class="side-card-btn view-btn" data-id="${p.id}">View Details</a>
+            </div>
+          `;
+          listingsContainer.appendChild(card);
+
+          // Add Map Marker
+          const marker = markers[p.id];
+          marker.addTo(map);
+
+          // Sync Events
+          card.addEventListener('mouseenter', () => {
+            document.getElementById(`marker-${p.id}`)?.classList.add('hovered');
+          });
+          card.addEventListener('mouseleave', () => {
+            document.getElementById(`marker-${p.id}`)?.classList.remove('hovered');
+          });
+          card.addEventListener('click', (e) => {
+            if (e.target.classList.contains('view-btn')) return;
+            map.flyTo([p.lat, p.lng], 15);
+            marker.openPopup();
+            document.querySelectorAll('.side-card').forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+          });
+        });
+
+        lucide.createIcons();
+      }
+
+      renderListings();
+
+      // Ensure map fits on start
+      setTimeout(() => { map.invalidateSize(); }, 200);
+    });
+  </script>
+  <script type="module" src="js/main.js"></script>
+  <script src="js/navbar.js"></script>
+</body>
+</html>

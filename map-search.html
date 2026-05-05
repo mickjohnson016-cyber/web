@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Map Search | Sagie Ventures Limited</title>
+    <meta name="description" content="Explore property listings in Nigeria and the UK using our interactive map. Filter by location to find your perfect home or investment.">
+    <link rel="canonical" href="https://sagieventures.com/map-search.html">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Interactive Property Map - Sagie Ventures Limited">
+    <meta property="og:description" content="Find properties across Nigeria and the UK on our map.">
+    <meta property="og:url" content="https://sagieventures.com/map-search.html">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000000'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' fill='%23B89A2A' font-family='Arial' font-size='18' font-weight='bold'>S</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/navbar-responsive.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; background: #000000; overflow: hidden; height: 100vh; display: flex; flex-direction: column; padding-top: 0 !important; margin: 0 !important; }
+
+    .map-header {
+      background: #000000;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      z-index: 1000;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .map-header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      background: transparent;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .back-btn:hover { border-color: #B89A2A; color: #B89A2A; }
+    .map-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .map-logo {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid #B89A2A;
+      object-fit: cover;
+    }
+    .map-brand-text {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .map-header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .map-search-bar {
+      position: relative;
+    }
+    .map-search-bar input {
+      padding: 8px 16px 8px 34px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      width: 260px;
+      transition: border-color 0.2s;
+    }
+    .map-search-bar input::placeholder { color: rgba(255,255,255,0.4); }
+    .map-search-bar input:focus { border-color: #B89A2A; }
+    .map-search-bar svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .map-count {
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+    .sv-popup { font-family: 'DM Sans', sans-serif; }
+    .sv-popup-img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .sv-popup-price {
+      display: inline-block;
+      background: rgba(184,154,42,0.1);
+      color: #B89A2A;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .sv-popup-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .sv-popup-loc {
+      font-size: 12px;
+      color: #888;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .sv-popup-features {
+      display: flex;
+      gap: 10px;
+      font-size: 11px;
+      color: #666;
+      border-top: 1px solid #f0f0f0;
+      padding-top: 8px;
+      margin-bottom: 10px;
+    }
+    .sv-popup-btn {
+      display: block;
+      text-align: center;
+      padding: 8px 16px;
+      background: #B89A2A;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .sv-popup-btn:hover { background: #D4B84A; }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    }
+    .leaflet-popup-content { margin: 0; width: 240px !important; }
+    .leaflet-popup-tip { display: none; }
+
+    .sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 360px;
+      height: 100%;
+      background: #fff;
+      z-index: 900;
+      overflow-y: auto;
+      border-right: 1px solid #e5e5e5;
+      box-shadow: 4px 0 20px rgba(0,0,0,0.06);
+    }
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .sidebar-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+    .sidebar-header p {
+      font-size: 13px;
+      color: #888;
+    }
+    .sidebar-card {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      gap: 14px;
+    }
+    .sidebar-card:hover { background: #faf8f0; }
+    .sidebar-card.active { background: #f9f5e8; border-left: 3px solid #B89A2A; }
+    .sidebar-card-img {
+      width: 80px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .sidebar-card-info { flex: 1; }
+    .sidebar-card-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: #B89A2A;
+      margin-bottom: 2px;
+    }
+    .sidebar-card-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+    .sidebar-card-loc {
+      font-size: 11px;
+      color: #999;
+    }
+    .sidebar-card-hidden { display: none; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .map-search-bar input { width: 180px; }
+      .map-brand-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="map-header">
+    <div class="map-header-left">
+      <button class="back-btn" onclick="history.back()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Listings
+      </button>
+      <div class="map-brand">
+        <img src="images/logo.png" alt="Sagie Ventures Logo" class="map-logo">
+        <span class="map-brand-text">Sagie Ventures</span>
+      </div>
+    </div>
+    <div class="map-header-right">
+      <div class="map-search-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <input id="map-filter" type="text" placeholder="Filter properties...">
+      </div>
+      <span class="map-count" id="map-count">4 properties</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; position: relative; overflow: hidden;">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2 id="sidebar-title">All Properties</h2>
+        <p id="sidebar-subtitle">Click a property to view on map</p>
+      </div>
+      <div id="sidebar-list"></div>
+    </aside>
+    <div id="map" style="margin-left:360px;width:calc(100% - 360px);"></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+  (function() {
+    // Strict known-city coordinate mapping
+    var locationCoords = {
+      "sheffield": [53.3811, -1.4701],
+      "chesterfield": [53.2350, -1.4216],
+      "barnsley": [53.5526, -1.4797],
+      "rotherham": [53.4326, -1.3635]
+    };
+    var knownCities = Object.keys(locationCoords);
+
+    var properties = [
+      {
+        title: "Luxury 3-Bed Apartment, Ikoyi",
+        price: "Price on Request",
+        location: "Sheffield, South Yorkshire, UK",
+        city: "sheffield",
+        img: "images/property-1.webp",
+        badge: "Available",
+        type: "Residential",
+        features: "3 Beds · 2 Baths · 180 m²"
+      },
+      {
+        title: "Modern 4-Bed Villa, Maitama",
+        price: "Price on Request",
+        location: "Chesterfield, Derbyshire, UK",
+        city: "chesterfield",
+        img: "images/property-2.webp",
+        badge: "Let Agreed",
+        type: "Residential",
+        features: "4 Beds · 3 Baths · 320 m²"
+      },
+      {
+        title: "Premium Office Space, Sheffield",
+        price: "Price on Request",
+        location: "Barnsley, South Yorkshire, UK",
+        city: "barnsley",
+        img: "images/property-3.webp",
+        badge: "Available",
+        type: "Commercial",
+        features: "Open Plan · 20 Desks · 450 m²"
+      },
+      {
+        title: "5-Bed Detached House, Victoria Island",
+        price: "Price on Request",
+        location: "Rotherham, South Yorkshire, UK",
+        city: "rotherham",
+        img: "images/property-4.webp",
+        badge: "Available",
+        type: "Residential",
+        features: "5 Beds · 4 Baths · 500 m²"
+      }
+    ];
+
+    // Strict matching: resolve coordinates only for known cities
+    var coordUsage = {};
+    properties.forEach(function(p) {
+      var matched = null;
+      var combined = (p.location + ' ' + p.title).toLowerCase();
+      for (var i = 0; i < knownCities.length; i++) {
+        if (combined.indexOf(knownCities[i]) !== -1) {
+          matched = knownCities[i];
+          break;
+        }
+      }
+      if (matched && locationCoords[matched]) {
+        var base = locationCoords[matched];
+        // Jitter: offset if same coords already used
+        if (!coordUsage[matched]) coordUsage[matched] = 0;
+        var jitter = coordUsage[matched] * 0.003;
+        coordUsage[matched]++;
+        p.lat = base[0] + jitter;
+        p.lng = base[1] + jitter;
+        p.hasCoords = true;
+      } else {
+        p.hasCoords = false;
+      }
+    });
+
+    // Init map — start with wide view showing all properties
+    var map = L.map('map', { zoomControl: false }).setView([53.4, -1.45], 8);
+    L.control.zoom({ position: 'bottomright' }).addTo(map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Try browser geolocation if no search query
+    var params = new URLSearchParams(window.location.search);
+    var query = params.get('q') || '';
+    if (!query && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        map.flyTo([pos.coords.latitude, pos.coords.longitude], 11, { duration: 1.5 });
+      }, function() {
+        // Geolocation denied — fit to all property bounds
+        var allBounds = [];
+        properties.forEach(function(p) { if (p.hasCoords) allBounds.push([p.lat, p.lng]); });
+        if (allBounds.length > 0) map.fitBounds(allBounds, { padding: [60, 60], maxZoom: 12 });
+      }, { timeout: 5000 });
+    }
+
+    // Custom icon
+    var goldIcon = L.divIcon({
+      className: '',
+      html: '<div style="width:36px;height:36px;background:#000000;border:3px solid #B89A2A;border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.3);"><div style="width:12px;height:12px;background:#B89A2A;border-radius:50%;transform:rotate(45deg);"></div></div>',
+      iconSize: [36, 36],
+      iconAnchor: [18, 36],
+      popupAnchor: [0, -36]
+    });
+
+    // Cluster group
+    var clusterGroup = L.markerClusterGroup({
+      maxClusterRadius: 45,
+      spiderfyOnMaxZoom: true,
+      showCoverageOnHover: false,
+      iconCreateFunction: function(cluster) {
+        var count = cluster.getChildCount();
+        return L.divIcon({
+          html: '<div style="width:42px;height:42px;background:#000000;border:3px solid #B89A2A;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#B89A2A;font-weight:700;font-size:14px;font-family:DM Sans,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,0.3);">' + count + '</div>',
+          className: '',
+          iconSize: [42, 42]
+        });
+      }
+    });
+    map.addLayer(clusterGroup);
+
+    // Create markers & sidebar cards
+    var items = [];
+    var sidebarList = document.getElementById('sidebar-list');
+
+    properties.forEach(function(p, i) {
+      var marker = null;
+      if (p.hasCoords) {
+        marker = L.marker([p.lat, p.lng], { icon: goldIcon });
+        marker.bindPopup(
+          '<div class="sv-popup">' +
+          '<img class="sv-popup-img" src="' + p.img + '" alt="' + p.title + '">' +
+          '<div style="padding:0 14px 14px">' +
+          '<div class="sv-popup-price">' + p.price + '</div>' +
+          '<div class="sv-popup-title">' + p.title + '</div>' +
+          '<div class="sv-popup-loc"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B89A2A" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>' + p.location + '</div>' +
+          '<div class="sv-popup-features">' + p.features + '</div>' +
+          '<a href="contact.html" class="sv-popup-btn">Enquire Now</a>' +
+          '</div></div>',
+          { maxWidth: 240 }
+        );
+        clusterGroup.addLayer(marker);
+      }
+
+      items.push({ marker: marker, data: p, index: i });
+
+      var card = document.createElement('div');
+      card.className = 'sidebar-card';
+      card.setAttribute('data-index', i);
+      card.innerHTML =
+        '<img class="sidebar-card-img" src="' + p.img + '" alt="' + p.title + '">' +
+        '<div class="sidebar-card-info">' +
+        '<div class="sidebar-card-price">' + p.price + '</div>' +
+        '<div class="sidebar-card-title">' + p.title + '</div>' +
+        '<div class="sidebar-card-loc">' + p.location + '</div>' +
+        '</div>';
+      card.addEventListener('click', function() {
+        document.querySelectorAll('.sidebar-card').forEach(function(c) { c.classList.remove('active'); });
+        card.classList.add('active');
+        if (marker) {
+          clusterGroup.zoomToShowLayer(marker, function() {
+            marker.openPopup();
+          });
+        }
+      });
+      sidebarList.appendChild(card);
+    });
+
+    // Read search query from URL
+    var filterInput = document.getElementById('map-filter');
+    if (query) filterInput.value = query;
+
+    function filterProperties(q) {
+      q = q.toLowerCase().trim();
+      var allowedLocations = ["sheffield", "chesterfield", "barnsley", "rotherham"];
+      var visibleCount = 0;
+      var firstMatch = null;
+      var bounds = [];
+
+      clusterGroup.clearLayers();
+
+      var isKnownLocation = q === '' || allowedLocations.indexOf(q) !== -1;
+
+      if (!isKnownLocation) {
+        // Try geocoding for unknown locations
+        fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(q) + '&limit=1')
+          .then(function(r) { return r.json(); })
+          .then(function(results) {
+            if (results && results.length > 0) {
+              var lat = parseFloat(results[0].lat);
+              var lon = parseFloat(results[0].lon);
+              map.flyTo([lat, lon], 13, { duration: 1.2 });
+              document.getElementById('sidebar-title').textContent = 'Searching near "' + q + '"';
+              document.getElementById('sidebar-subtitle').textContent = 'No listed properties in this area yet';
+            } else {
+              map.setView([53.5, -1.5], 6);
+              document.getElementById('sidebar-title').textContent = 'No results for "' + q + '"';
+              document.getElementById('sidebar-subtitle').textContent = '0 properties found';
+            }
+          })
+          .catch(function() {
+            map.setView([53.5, -1.5], 6);
+          });
+
+        items.forEach(function(item) {
+          var card = document.querySelector('.sidebar-card[data-index="' + item.index + '"]');
+          if (card) card.style.display = 'none';
+        });
+        document.getElementById('map-count').textContent = '0 properties';
+        return;
+      }
+
+      items.forEach(function(item) {
+        var match = q === '' || item.data.city === q;
+        var card = document.querySelector('.sidebar-card[data-index="' + item.index + '"]');
+
+        if (match) {
+          if (item.marker) {
+            clusterGroup.addLayer(item.marker);
+            bounds.push([item.data.lat, item.data.lng]);
+          }
+          if (card) { card.style.display = ''; }
+          visibleCount++;
+          if (!firstMatch && item.marker) firstMatch = item;
+        } else {
+          if (card) { card.style.display = 'none'; }
+        }
+      });
+
+      document.getElementById('map-count').textContent = visibleCount + ' propert' + (visibleCount === 1 ? 'y' : 'ies');
+      document.getElementById('sidebar-title').textContent = q ? 'Results for "' + q + '"' : 'All Properties';
+      document.getElementById('sidebar-subtitle').textContent = visibleCount + ' propert' + (visibleCount === 1 ? 'y' : 'ies') + ' found';
+
+      if (bounds.length > 1) {
+        map.fitBounds(bounds, { padding: [60, 60], maxZoom: 14 });
+      } else if (bounds.length === 1) {
+        map.flyTo(bounds[0], 13);
+      } else {
+        map.setView([53.5, -1.5], 6);
+      }
+
+      if (firstMatch && q !== '') {
+        setTimeout(function() {
+          clusterGroup.zoomToShowLayer(firstMatch.marker, function() {
+            firstMatch.marker.openPopup();
+          });
+          var card = document.querySelector('.sidebar-card[data-index="' + firstMatch.index + '"]');
+          if (card) {
+            document.querySelectorAll('.sidebar-card').forEach(function(c) { c.classList.remove('active'); });
+            card.classList.add('active');
+          }
+        }, 700);
+      }
+    }
+
+    // Debounced input to avoid spamming geocoding API
+    var filterTimeout;
+    filterInput.addEventListener('input', function() {
+      clearTimeout(filterTimeout);
+      var val = this.value;
+      filterTimeout = setTimeout(function() { filterProperties(val); }, 400);
+    });
+    if (query) filterProperties(query);
+
+    setTimeout(function() { map.invalidateSize(); }, 200);
+  })();
+  </script>
+
+    <script src="js/seo-manager.js"></script>
+    <script src="js/navbar.js"></script>
+</body>
+</html>
